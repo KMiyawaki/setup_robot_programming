@@ -14,17 +14,17 @@ function main(){
     fi
     rosdep update
     ../add_line.sh "source ${ROS_SETUP}" "${BASHRC}"
-    ../add_line.sh "source ${WS}/install/setup.bash" "${BASHRC}"
-    
+    ../add_line.sh "source ${WS}/install/local_setup.bash" "${BASHRC}"
+
     if [[ "${TARGET_ROS}" =~ "foxy" ]] || [[ "${TARGET_ROS}" =~ "humble" ]]; then
         ../add_line.sh "export ROS_LOCALHOST_ONLY=1" "${BASHRC}"
     else
-        ../add_line.sh "ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST" "${BASHRC}"
+        ../add_line.sh "export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST" "${BASHRC}"
     fi
     ../add_line.sh "export ROS_DOMAIN_ID=0" "${BASHRC}"
     ../add_line.sh "source /usr/share/colcon_cd/function/colcon_cd.sh" "${BASHRC}"
     ../add_line.sh "source /usr/share/colcon_argcomplete/hook/colcon-argcomplete.bash" "${BASHRC}"
-    ../add_line.sh "export _colcon_cd_root=/opt/ros/${TARGET_ROS}/" "${BASHRC}"
+    ../add_line.sh "export _colcon_cd_root=${WS}/src" "${BASHRC}"
     
     source ${ROS_SETUP}
     mkdir -p "${WS}/src"
